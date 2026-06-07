@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blink Health – AI Tech Fundamentals Interview Guide</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #0ea5e9;
+    --green: #16a34a;
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --tag-bg: #dbeafe;
+    --tag-text: #1d4ed8;
+    --answer-bg: #f0fdf4;
+    --answer-border: #86efac;
+    --section-colors: #2563eb, #7c3aed, #0891b2, #16a34a, #dc2626, #d97706, #9333ea, #0f766e, #be185d, #1d4ed8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0ea5e9 100%);
+    color: white; padding: 32px 24px 24px; text-align: center;
+  }
+  .header h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; }
+  .header p { margin-top: 8px; opacity: .85; font-size: .95rem; }
+  .badge-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .badge { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); border-radius: 20px; padding: 4px 14px; font-size: .8rem; font-weight: 600; }
+
+  /* PROGRESS */
+  .progress-bar { background: #1e3a8a; padding: 10px 24px; display: flex; align-items: center; gap: 12px; }
+  .progress-label { color: white; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+  .progress-track { flex: 1; background: rgba(255,255,255,.2); border-radius: 10px; height: 8px; }
+  .progress-fill { height: 8px; border-radius: 10px; background: #34d399; transition: width .4s; }
+  .progress-count { color: white; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+
+  /* LAYOUT */
+  .layout { display: flex; max-width: 1200px; margin: 0 auto; gap: 0; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 240px; min-width: 240px; background: white; border-right: 1px solid var(--border);
+    min-height: calc(100vh - 130px); position: sticky; top: 0; overflow-y: auto; max-height: calc(100vh - 130px);
+  }
+  .sidebar-title { padding: 14px 16px 8px; font-size: .7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .nav-item {
+    display: flex; align-items: center; gap: 8px; padding: 9px 16px; cursor: pointer;
+    border-left: 3px solid transparent; font-size: .83rem; font-weight: 500; color: var(--muted);
+    transition: all .15s; text-decoration: none;
+  }
+  .nav-item:hover { background: var(--bg); color: var(--primary); }
+  .nav-item.active { border-left-color: var(--primary); background: #eff6ff; color: var(--primary); font-weight: 700; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* MAIN */
+  .main { flex: 1; padding: 24px; overflow-x: hidden; }
+
+  /* SECTION */
+  .section { margin-bottom: 36px; }
+  .section-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    padding: 12px 16px; border-radius: 10px; color: white;
+  }
+  .section-header h2 { font-size: 1.1rem; font-weight: 700; }
+  .section-meta { font-size: .78rem; opacity: .85; margin-top: 2px; }
+
+  /* QUESTION CARD */
+  .q-card { background: white; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+  .q-header {
+    display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; cursor: pointer;
+    transition: background .15s;
+  }
+  .q-header:hover { background: #f8faff; }
+  .q-num { font-size: .72rem; font-weight: 800; color: white; border-radius: 6px; padding: 2px 7px; flex-shrink: 0; margin-top: 2px; }
+  .q-text { flex: 1; font-size: .92rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+  .q-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+  .tag { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: var(--tag-bg); color: var(--tag-text); }
+  .q-toggle { font-size: 1.1rem; flex-shrink: 0; transition: transform .25s; color: var(--muted); margin-top: 2px; }
+  .q-toggle.open { transform: rotate(180deg); }
+  .q-answer {
+    display: none; padding: 0 16px 14px 42px;
+    border-top: 1px solid var(--border); background: var(--answer-bg);
+  }
+  .q-answer.visible { display: block; }
+  .answer-label { font-size: .7rem; font-weight: 800; color: var(--green); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; padding-top: 12px; }
+  .answer-text { font-size: .87rem; line-height: 1.65; color: #1e293b; }
+  .answer-text strong { color: var(--primary-dark); }
+  .answer-text ul { padding-left: 18px; margin-top: 6px; }
+  .answer-text li { margin-bottom: 4px; }
+  .answer-text code { background: #e0f2fe; color: #0369a1; padding: 1px 5px; border-radius: 4px; font-size: .83em; font-family: 'Courier New', monospace; }
+  .pro-tip { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 6px; padding: 8px 12px; margin-top: 10px; font-size: .82rem; color: #92400e; }
+  .pro-tip strong { color: #b45309; }
+
+  /* DIFFICULTY */
+  .diff { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .diff-easy { background: #dcfce7; color: #166534; }
+  .diff-medium { background: #fef9c3; color: #854d0e; }
+  .diff-hard { background: #fee2e2; color: #991b1b; }
+
+  /* SEARCH */
+  .search-wrap { margin-bottom: 20px; }
+  .search-box { width: 100%; padding: 10px 16px; border: 1.5px solid var(--border); border-radius: 8px; font-size: .9rem; outline: none; transition: border .15s; }
+  .search-box:focus { border-color: var(--primary); }
+
+  /* CHEAT SHEET */
+  .cheat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+  .cheat-card { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .cheat-card h4 { font-size: .82rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+  .cheat-card p { font-size: .8rem; color: var(--text); line-height: 1.5; }
+  .cheat-card code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: .78em; }
+
+  /* INTERVIEW TIPS */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .tip-card { background: white; border-left: 4px solid var(--primary); border-radius: 0 8px 8px 0; padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .tip-card h4 { font-size: .83rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .tip-card p { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+
+  /* ANSWERED BADGE */
+  .q-card.answered .q-header { background: #f0fdf4; }
+  .q-card.answered { border-color: #86efac; }
+
+  .mark-btn { font-size: .7rem; padding: 3px 9px; border: 1px solid var(--border); border-radius: 10px; background: white; cursor: pointer; color: var(--muted); transition: all .15s; flex-shrink: 0; white-space: nowrap; }
+  .mark-btn:hover, .q-card.answered .mark-btn { background: #dcfce7; border-color: #86efac; color: var(--green); }
+
+  @media(max-width:700px) {
+    .sidebar { display: none; }
+    .main { padding: 12px; }
+    .header h1 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🏥 Blink Health — AI Tech Fundamentals Interview Guide</h1>
+  <p>Complete Question &amp; Answer preparation — act as if your interviewer is right here</p>
+  <div class="badge-row">
+    <span class="badge">🎯 10 Core Topics</span>
+    <span class="badge">📚 60+ Q&amp;As</span>
+    <span class="badge">💡 Pro Tips Included</span>
+    <span class="badge">⚡ For Tomorrow</span>
+  </div>
+</div>
+
+<div class="progress-bar">
+  <span class="progress-label">📈 Your Progress</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <span class="progress-count" id="progressCount">0 / 60 answered</span>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-title">Jump to Topic</div>
+    <a class="nav-item active" href="#s1" onclick="setActive(this)"><span class="nav-dot" style="background:#2563eb"></span>1. ML Fundamentals</a>
+    <a class="nav-item" href="#s2" onclick="setActive(this)"><span class="nav-dot" style="background:#7c3aed"></span>2. Deep Learning &amp; Neural Nets</a>
+    <a class="nav-item" href="#s3" onclick="setActive(this)"><span class="nav-dot" style="background:#0891b2"></span>3. NLP &amp; LLMs</a>
+    <a class="nav-item" href="#s4" onclick="setActive(this)"><span class="nav-dot" style="background:#16a34a"></span>4. Model Evaluation</a>
+    <a class="nav-item" href="#s5" onclick="setActive(this)"><span class="nav-dot" style="background:#dc2626"></span>5. Feature Engineering</a>
+    <a class="nav-item" href="#s6" onclick="setActive(this)"><span class="nav-dot" style="background:#d97706"></span>6. Probability &amp; Statistics</a>
+    <a class="nav-item" href="#s7" onclick="setActive(this)"><span class="nav-dot" style="background:#9333ea"></span>7. Python &amp; ML Libraries</a>
+    <a class="nav-item" href="#s8" onclick="setActive(this)"><span class="nav-dot" style="background:#0f766e"></span>8. System Design for AI</a>
+    <a class="nav-item" href="#s9" onclick="setActive(this)"><span class="nav-dot" style="background:#be185d"></span>9. AI in Healthcare</a>
+    <a class="nav-item" href="#s10" onclick="setActive(this)"><span class="nav-dot" style="background:#1d4ed8"></span>10. Behavioural + Scenario</a>
+    <div class="sidebar-title" style="margin-top:12px">Quick Access</div>
+    <a class="nav-item" href="#cheatsheet" onclick="setActive(this)">📋 Cheat Sheet</a>
+    <a class="nav-item" href="#tips" onclick="setActive(this)">🎯 Interview Tips</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="search-wrap">
+      <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search any question or keyword..." oninput="filterQuestions(this.value)">
+    </div>
+
+    <!-- S1: ML Fundamentals -->
+    <div class="section" id="s1">
+      <div class="section-header" style="background:linear-gradient(135deg,#2563eb,#3b82f6)">
+        <div>
+          <h2>1. 🤖 Machine Learning Fundamentals</h2>
+          <div class="section-meta">Supervised · Unsupervised · Reinforcement · Bias-Variance · Overfitting</div>
+        </div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="q-card" id="qc1">
+        <div class="q-header" onclick="toggle(1)">
+          <span class="q-num" style="background:#2563eb">Q1</span>
+          <div style="flex:1">
+            <div class="q-text">What are the three main types of Machine Learning? Explain each with an example.</div>
+            <div class="q-tags"><span class="tag">Core Concept</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,1)">✓ Done</button>
+          <span class="q-toggle" id="tog1">▼</span>
+        </div>
+        <div class="q-answer" id="ans1">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>1. Supervised Learning:</strong> The model learns from <em>labeled data</em> (input-output pairs).<br>
+            Examples: Email spam detection, house price prediction, disease diagnosis (e.g., predicting if a drug will work for a patient).<br><br>
+            <strong>2. Unsupervised Learning:</strong> The model finds <em>patterns in unlabeled data</em>.<br>
+            Examples: Customer segmentation, anomaly detection, topic modeling in medical records.<br><br>
+            <strong>3. Reinforcement Learning:</strong> An agent learns by <em>trial and error</em>, receiving rewards/penalties.<br>
+            Examples: Game playing (AlphaGo), robotics, drug dosage optimization.
+            <div class="pro-tip"><strong>💡 Pro Tip for Blink Health:</strong> Mention healthcare examples — e.g., predicting prescription adherence (supervised), clustering patient types (unsupervised).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-card" id="qc2">
+        <div class="q-header" onclick="toggle(2)">
+          <span class="q-num" style="background:#2563eb">Q2</span>
+          <div style="flex:1">
+            <div class="q-text">Explain Overfitting and Underfitting. How do you fix each?</div>
+            <div class="q-tags"><span class="tag">Core Concept</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,2)">✓ Done</button>
+          <span class="q-toggle" id="tog2">▼</span>
+        </div>
+        <div class="q-answer" id="ans2">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Overfitting:</strong> Model performs well on training data but poorly on test data — it has "memorized" noise.<br>
+            <strong>Fixes:</strong>
+            <ul>
+              <li>Add more training data</li>
+              <li>Use regularization (L1/Lasso, L2/Ridge)</li>
+              <li>Reduce model complexity (fewer features, shallower tree)</li>
+              <li>Dropout (in neural networks)</li>
+              <li>Cross-validation</li>
+            </ul>
+            <strong>Underfitting:</strong> Model is too simple — fails on both training and test data.<br>
+            <strong>Fixes:</strong>
+            <ul>
+              <li>Increase model complexity</li>
+              <li>Add more features / feature engineering</li>
+              <li>Train longer / reduce regularization</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-card" id="qc3">
+        <div class="q-header" onclick="toggle(3)">
+          <span class="q-num" style="background:#2563eb">Q3</span>
+          <div style="flex:1">
+            <div class="q-text">What is the Bias-Variance Tradeoff?</div>
+            <div class="q-tags"><span class="tag">Core Concept</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,3)">✓ Done</button>
+          <span class="q-toggle" id="tog3">▼</span>
+        </div>
+        <div class="q-answer" id="ans3">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Bias</strong> = error from wrong assumptions → model is too simple (underfitting).<br>
+            <strong>Variance</strong> = error from sensitivity to small data fluctuations → model is too complex (overfitting).<br><br>
+            <strong>Total Error = Bias² + Variance + Irreducible Noise</strong><br><br>
+            The tradeoff: decreasing bias (making model complex) increases variance, and vice versa. Ideal model has <em>balanced</em> bias and variance. Regularization is the tool used to manage this tradeoff.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-card" id="qc4">
+        <div class="q-header" onclick="toggle(4)">
+          <span class="q-num" style="background:#2563eb">Q4</span>
+          <div style="flex:1">
+            <div class="q-text">Explain Gradient Descent. What are its variants?</div>
+            <div class="q-tags"><span class="tag">Optimization</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,4)">✓ Done</button>
+          <span class="q-toggle" id="tog4">▼</span>
+        </div>
+        <div class="q-answer" id="ans4">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Gradient Descent is an optimization algorithm that minimizes a loss function by iteratively moving in the direction of the <em>steepest descent</em> (negative gradient).<br><br>
+            <strong>Update rule:</strong> <code>θ = θ − α × ∇L(θ)</code> where α = learning rate<br><br>
+            <strong>Variants:</strong>
+            <ul>
+              <li><strong>Batch GD:</strong> Uses entire dataset — slow but stable</li>
+              <li><strong>Stochastic GD (SGD):</strong> One sample at a time — fast, noisy</li>
+              <li><strong>Mini-batch GD:</strong> Small batches — best of both worlds (most common)</li>
+              <li><strong>Adam:</strong> Adaptive learning rates — widely used in deep learning</li>
+              <li><strong>RMSProp, AdaGrad:</strong> Other adaptive optimizers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="q-card" id="qc5">
+        <div class="q-header" onclick="toggle(5)">
+          <span class="q-num" style="background:#2563eb">Q5</span>
+          <div style="flex:1">
+            <div class="q-text">What is Regularization? Explain L1 vs L2.</div>
+            <div class="q-tags"><span class="tag">Regularization</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,5)">✓ Done</button>
+          <span class="q-toggle" id="tog5">▼</span>
+        </div>
+        <div class="q-answer" id="ans5">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Regularization adds a <em>penalty term</em> to the loss function to reduce overfitting by discouraging large weights.<br><br>
+            <strong>L1 (Lasso):</strong> Penalty = sum of |weights|. Drives some weights to <em>exactly zero</em> → performs feature selection. Useful when you have many irrelevant features.<br><br>
+            <strong>L2 (Ridge):</strong> Penalty = sum of weights². Makes weights <em>small but not zero</em>. Better when all features contribute a little. More numerically stable.<br><br>
+            <strong>Elastic Net:</strong> Combines both L1 + L2.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="q-card" id="qc6">
+        <div class="q-header" onclick="toggle(6)">
+          <span class="q-num" style="background:#2563eb">Q6</span>
+          <div style="flex:1">
+            <div class="q-text">How does a Decision Tree work? What are its pros and cons?</div>
+            <div class="q-tags"><span class="tag">Algorithms</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,6)">✓ Done</button>
+          <span class="q-toggle" id="tog6">▼</span>
+        </div>
+        <div class="q-answer" id="ans6">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            A Decision Tree splits data recursively based on feature values that maximize <strong>information gain</strong> (or minimize Gini impurity). Each internal node is a feature test, each leaf is a prediction.<br><br>
+            <strong>Pros:</strong> Interpretable, no scaling needed, handles non-linear data<br>
+            <strong>Cons:</strong> Prone to overfitting (deep trees), unstable with small data changes<br><br>
+            <strong>Key terms to know:</strong> Gini impurity, Entropy, Information Gain, max_depth, min_samples_split<br>
+            <strong>Ensemble improvements:</strong> Random Forest (bagging), Gradient Boosting (boosting like XGBoost)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2: Deep Learning -->
+    <div class="section" id="s2">
+      <div class="section-header" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">
+        <div>
+          <h2>2. 🧠 Deep Learning &amp; Neural Networks</h2>
+          <div class="section-meta">ANN · CNN · RNN · LSTM · Transformers · Activation Functions</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc7">
+        <div class="q-header" onclick="toggle(7)">
+          <span class="q-num" style="background:#7c3aed">Q7</span>
+          <div style="flex:1">
+            <div class="q-text">Explain how a Neural Network works. What is Backpropagation?</div>
+            <div class="q-tags"><span class="tag">Deep Learning</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,7)">✓ Done</button>
+          <span class="q-toggle" id="tog7">▼</span>
+        </div>
+        <div class="q-answer" id="ans7">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            A Neural Network consists of <em>layers</em>: Input → Hidden → Output. Each neuron computes a weighted sum of inputs + bias, then applies an activation function.<br><br>
+            <strong>Forward Pass:</strong> Input flows forward through layers → produces prediction → computes loss.<br><br>
+            <strong>Backpropagation:</strong> Uses the <em>chain rule</em> to compute gradients of loss w.r.t. each weight. Gradients flow backward from output to input. Optimizer (e.g., Adam) uses these gradients to update weights.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc8">
+        <div class="q-header" onclick="toggle(8)">
+          <span class="q-num" style="background:#7c3aed">Q8</span>
+          <div style="flex:1">
+            <div class="q-text">What are Activation Functions? Compare ReLU, Sigmoid, and Tanh.</div>
+            <div class="q-tags"><span class="tag">Deep Learning</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,8)">✓ Done</button>
+          <span class="q-toggle" id="tog8">▼</span>
+        </div>
+        <div class="q-answer" id="ans8">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Activation functions introduce <em>non-linearity</em> so networks can learn complex patterns.<br><br>
+            <strong>Sigmoid:</strong> Output 0–1. Used in binary classification output. Problem: <em>vanishing gradient</em> for very large/small inputs.<br><br>
+            <strong>Tanh:</strong> Output -1 to +1. Zero-centered (better than sigmoid). Still has vanishing gradient.<br><br>
+            <strong>ReLU (Rectified Linear Unit):</strong> <code>f(x) = max(0, x)</code>. Most popular for hidden layers. Fast, no vanishing gradient for positive values. Problem: <em>dying ReLU</em> (neurons stuck at 0).<br><br>
+            <strong>Leaky ReLU / ELU / GELU:</strong> Fixes dying ReLU. GELU used in Transformers/BERT.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc9">
+        <div class="q-header" onclick="toggle(9)">
+          <span class="q-num" style="background:#7c3aed">Q9</span>
+          <div style="flex:1">
+            <div class="q-text">What is a CNN? How does it work and where is it used?</div>
+            <div class="q-tags"><span class="tag">CNN</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,9)">✓ Done</button>
+          <span class="q-toggle" id="tog9">▼</span>
+        </div>
+        <div class="q-answer" id="ans9">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            CNN (Convolutional Neural Network) is designed for <em>spatial data</em> (images, medical scans).<br><br>
+            <strong>Key layers:</strong>
+            <ul>
+              <li><strong>Convolutional layer:</strong> Applies filters to detect local features (edges, textures)</li>
+              <li><strong>Pooling layer:</strong> Reduces spatial size (max pooling most common) — reduces computation</li>
+              <li><strong>Fully Connected layer:</strong> Final classification</li>
+            </ul>
+            <strong>Used for:</strong> Image classification, object detection, medical imaging (X-ray analysis), prescription label OCR.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc10">
+        <div class="q-header" onclick="toggle(10)">
+          <span class="q-num" style="background:#7c3aed">Q10</span>
+          <div style="flex:1">
+            <div class="q-text">What is an RNN and what problem does LSTM solve?</div>
+            <div class="q-tags"><span class="tag">RNN / LSTM</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,10)">✓ Done</button>
+          <span class="q-toggle" id="tog10">▼</span>
+        </div>
+        <div class="q-answer" id="ans10">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>RNN (Recurrent Neural Network):</strong> Processes <em>sequential data</em> by maintaining a hidden state from previous steps. Good for time-series, text, speech.<br><br>
+            <strong>Problem:</strong> Vanishing gradient — RNNs struggle to learn <em>long-term dependencies</em>.<br><br>
+            <strong>LSTM (Long Short-Term Memory):</strong> Adds <em>gates</em> (forget, input, output) to control what information to keep or discard over long sequences. Solves vanishing gradient problem. Used in: language modeling, medical event sequences, drug interaction timelines.<br><br>
+            <strong>GRU:</strong> Simpler version of LSTM with fewer parameters — also popular.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc11">
+        <div class="q-header" onclick="toggle(11)">
+          <span class="q-num" style="background:#7c3aed">Q11</span>
+          <div style="flex:1">
+            <div class="q-text">What is Transfer Learning? Why is it important?</div>
+            <div class="q-tags"><span class="tag">Transfer Learning</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,11)">✓ Done</button>
+          <span class="q-toggle" id="tog11">▼</span>
+        </div>
+        <div class="q-answer" id="ans11">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Transfer Learning uses a model <em>pre-trained on a large dataset</em> and fine-tunes it on a smaller domain-specific dataset.<br><br>
+            <strong>Why it's important:</strong>
+            <ul>
+              <li>Saves compute and training time</li>
+              <li>Works well with limited labeled data (common in healthcare)</li>
+              <li>Pre-trained models already know general features (edges, grammar, etc.)</li>
+            </ul>
+            <strong>Examples:</strong> Fine-tuning BERT on medical notes, fine-tuning ResNet on drug label images.<br>
+            <div class="pro-tip"><strong>💡 Blink Health context:</strong> Great for extracting info from prescription docs or medical records where labeled data is scarce.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc12">
+        <div class="q-header" onclick="toggle(12)">
+          <span class="q-num" style="background:#7c3aed">Q12</span>
+          <div style="flex:1">
+            <div class="q-text">What is Dropout and Batch Normalization? Why are they used?</div>
+            <div class="q-tags"><span class="tag">Regularization</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,12)">✓ Done</button>
+          <span class="q-toggle" id="tog12">▼</span>
+        </div>
+        <div class="q-answer" id="ans12">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Dropout:</strong> Randomly "drops" (sets to zero) a fraction of neurons during training. Forces the network not to rely on specific neurons → reduces overfitting. Typical rate: 0.2–0.5.<br><br>
+            <strong>Batch Normalization:</strong> Normalizes the output of each layer (mean=0, variance=1) within a mini-batch. Benefits: faster training, allows higher learning rates, reduces dependence on initialization, slight regularization effect.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3: NLP & LLMs -->
+    <div class="section" id="s3">
+      <div class="section-header" style="background:linear-gradient(135deg,#0891b2,#06b6d4)">
+        <div>
+          <h2>3. 💬 NLP &amp; Large Language Models</h2>
+          <div class="section-meta">Tokenization · Embeddings · Transformers · GPT · BERT · RAG · Prompt Engineering</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc13">
+        <div class="q-header" onclick="toggle(13)">
+          <span class="q-num" style="background:#0891b2">Q13</span>
+          <div style="flex:1">
+            <div class="q-text">What is the Transformer architecture? Explain Attention mechanism.</div>
+            <div class="q-tags"><span class="tag">Transformers</span><span class="diff diff-hard">Hard</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,13)">✓ Done</button>
+          <span class="q-toggle" id="tog13">▼</span>
+        </div>
+        <div class="q-answer" id="ans13">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Transformers (2017 "Attention Is All You Need" paper) process sequences in <em>parallel</em> using attention, unlike RNNs which are sequential.<br><br>
+            <strong>Self-Attention:</strong> Each token looks at all other tokens in the sequence to compute contextual representations.<br>
+            Formula: <code>Attention(Q,K,V) = softmax(QKᵀ/√dk) × V</code><br>
+            Q=Query, K=Key, V=Value — each derived from input embeddings via learned weight matrices.<br><br>
+            <strong>Multi-Head Attention:</strong> Multiple attention heads run in parallel, each learning different relationships.<br><br>
+            <strong>Positional Encoding:</strong> Since there's no recurrence, positional encodings add sequence order information.<br><br>
+            <strong>Architecture:</strong> Encoder-Decoder (original), Encoder-only (BERT), Decoder-only (GPT).
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc14">
+        <div class="q-header" onclick="toggle(14)">
+          <span class="q-num" style="background:#0891b2">Q14</span>
+          <div style="flex:1">
+            <div class="q-text">What is the difference between BERT and GPT?</div>
+            <div class="q-tags"><span class="tag">LLMs</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,14)">✓ Done</button>
+          <span class="q-toggle" id="tog14">▼</span>
+        </div>
+        <div class="q-answer" id="ans14">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>BERT (Bidirectional Encoder Representations from Transformers):</strong>
+            <ul>
+              <li>Encoder-only architecture</li>
+              <li>Reads text bidirectionally (left and right context)</li>
+              <li>Pre-trained with Masked Language Modeling (MLM)</li>
+              <li>Best for: classification, NER, Q&amp;A, information extraction</li>
+            </ul>
+            <strong>GPT (Generative Pre-trained Transformer):</strong>
+            <ul>
+              <li>Decoder-only architecture</li>
+              <li>Auto-regressive — predicts next token (left to right)</li>
+              <li>Best for: text generation, summarization, dialogue, coding</li>
+            </ul>
+            <div class="pro-tip"><strong>💡 Tip:</strong> BERT = understanding tasks. GPT = generation tasks. Both are Transformers but different architectures.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc15">
+        <div class="q-header" onclick="toggle(15)">
+          <span class="q-num" style="background:#0891b2">Q15</span>
+          <div style="flex:1">
+            <div class="q-text">What is RAG (Retrieval-Augmented Generation)?</div>
+            <div class="q-tags"><span class="tag">LLMs</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,15)">✓ Done</button>
+          <span class="q-toggle" id="tog15">▼</span>
+        </div>
+        <div class="q-answer" id="ans15">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            RAG combines a <em>retrieval system</em> with a <em>generative model</em> to answer questions grounded in real documents.<br><br>
+            <strong>How it works:</strong>
+            <ol style="padding-left:18px">
+              <li>Query is embedded into a vector</li>
+              <li>Vector DB (e.g., Pinecone, Weaviate) finds relevant document chunks</li>
+              <li>Retrieved context + query is passed to the LLM</li>
+              <li>LLM generates an answer grounded in the retrieved docs</li>
+            </ol>
+            <strong>Why RAG matters at Blink Health:</strong> LLMs can hallucinate. RAG ensures answers are grounded in actual drug databases, formularies, or patient records.
+            <div class="pro-tip"><strong>💡 Mention:</strong> RAG reduces hallucinations, allows knowledge to be updated without retraining the LLM.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc16">
+        <div class="q-header" onclick="toggle(16)">
+          <span class="q-num" style="background:#0891b2">Q16</span>
+          <div style="flex:1">
+            <div class="q-text">What are Word Embeddings? Compare Word2Vec, GloVe, and contextual embeddings.</div>
+            <div class="q-tags"><span class="tag">NLP</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,16)">✓ Done</button>
+          <span class="q-toggle" id="tog16">▼</span>
+        </div>
+        <div class="q-answer" id="ans16">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Word embeddings represent words as dense vectors where <em>similar words are close</em> in vector space.<br><br>
+            <strong>Word2Vec:</strong> Learns from local context (CBOW or Skip-gram). Same word always gets same vector — no context.<br>
+            <strong>GloVe:</strong> Uses global co-occurrence statistics. Still static embeddings.<br>
+            <strong>Contextual embeddings (BERT, GPT):</strong> Same word gets <em>different</em> vectors depending on context. E.g., "drug" in "drug store" vs "drug addiction" → different representations. Much more powerful.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc17">
+        <div class="q-header" onclick="toggle(17)">
+          <span class="q-num" style="background:#0891b2">Q17</span>
+          <div style="flex:1">
+            <div class="q-text">What is Prompt Engineering? What are few-shot and zero-shot prompting?</div>
+            <div class="q-tags"><span class="tag">LLMs</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,17)">✓ Done</button>
+          <span class="q-toggle" id="tog17">▼</span>
+        </div>
+        <div class="q-answer" id="ans17">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Prompt Engineering:</strong> Crafting inputs to LLMs to get desired outputs without changing model weights.<br><br>
+            <strong>Zero-shot:</strong> Ask the model to perform a task with no examples. Relies purely on pre-training.<br>
+            <em>Example: "Classify this review as positive or negative: 'The delivery was fast!'"</em><br><br>
+            <strong>Few-shot:</strong> Provide 2–5 examples in the prompt before the actual query. Dramatically improves accuracy.<br><br>
+            <strong>Chain-of-Thought (CoT):</strong> Ask the model to reason step by step → improves complex reasoning.<br>
+            <strong>System Prompt:</strong> Defines the model's behavior/persona for a conversation.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc18">
+        <div class="q-header" onclick="toggle(18)">
+          <span class="q-num" style="background:#0891b2">Q18</span>
+          <div style="flex:1">
+            <div class="q-text">What is Fine-tuning an LLM and when should you use it vs RAG?</div>
+            <div class="q-tags"><span class="tag">LLMs</span><span class="diff diff-hard">Hard</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,18)">✓ Done</button>
+          <span class="q-toggle" id="tog18">▼</span>
+        </div>
+        <div class="q-answer" id="ans18">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Fine-tuning:</strong> Continue training a pre-trained LLM on your domain-specific data to update its weights.<br>
+            <strong>Use when:</strong> You need the model to adopt a specific style, follow domain-specific reasoning patterns, or the task consistently requires specialized knowledge not captured by prompting.<br><br>
+            <strong>RAG:</strong> Keep LLM frozen; retrieve relevant docs at runtime.<br>
+            <strong>Use when:</strong> Your knowledge base changes frequently, you need factual grounding, you want lower cost.<br><br>
+            <strong>Decision framework:</strong>
+            <ul>
+              <li>Changing/large knowledge base → RAG</li>
+              <li>Tone/style/behavior change → Fine-tuning</li>
+              <li>Both → RAG + Fine-tuning together</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4: Model Evaluation -->
+    <div class="section" id="s4">
+      <div class="section-header" style="background:linear-gradient(135deg,#16a34a,#22c55e)">
+        <div>
+          <h2>4. 📊 Model Evaluation &amp; Metrics</h2>
+          <div class="section-meta">Accuracy · Precision · Recall · F1 · ROC-AUC · RMSE · Cross-Validation</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc19">
+        <div class="q-header" onclick="toggle(19)">
+          <span class="q-num" style="background:#16a34a">Q19</span>
+          <div style="flex:1">
+            <div class="q-text">What is Precision, Recall, and F1 Score? When do you prioritize each?</div>
+            <div class="q-tags"><span class="tag">Evaluation</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,19)">✓ Done</button>
+          <span class="q-toggle" id="tog19">▼</span>
+        </div>
+        <div class="q-answer" id="ans19">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Precision:</strong> Of all predicted positives, how many are actually positive?<br>
+            <code>Precision = TP / (TP + FP)</code> — Important when False Positives are costly (e.g., flagging a safe drug as dangerous)<br><br>
+            <strong>Recall (Sensitivity):</strong> Of all actual positives, how many did we catch?<br>
+            <code>Recall = TP / (TP + FN)</code> — Important when False Negatives are costly (e.g., missing a disease diagnosis)<br><br>
+            <strong>F1 Score:</strong> Harmonic mean of Precision and Recall. Use when you need a balance.<br>
+            <code>F1 = 2 × (Precision × Recall) / (Precision + Recall)</code>
+            <div class="pro-tip"><strong>💡 Healthcare context:</strong> In medical diagnosis, Recall is usually more critical — missing a sick patient (FN) is worse than a false alarm (FP).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc20">
+        <div class="q-header" onclick="toggle(20)">
+          <span class="q-num" style="background:#16a34a">Q20</span>
+          <div style="flex:1">
+            <div class="q-text">What is ROC-AUC? How do you interpret it?</div>
+            <div class="q-tags"><span class="tag">Evaluation</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,20)">✓ Done</button>
+          <span class="q-toggle" id="tog20">▼</span>
+        </div>
+        <div class="q-answer" id="ans20">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>ROC curve:</strong> Plots True Positive Rate (Recall) vs False Positive Rate at different classification thresholds.<br><br>
+            <strong>AUC (Area Under Curve):</strong> Single number summarizing model performance across all thresholds.<br>
+            <ul>
+              <li>AUC = 1.0 → Perfect model</li>
+              <li>AUC = 0.5 → Random guessing</li>
+              <li>AUC &gt; 0.9 → Excellent</li>
+              <li>AUC 0.7–0.9 → Good</li>
+            </ul>
+            <strong>Use ROC-AUC when:</strong> Class distribution is balanced. For imbalanced classes, use <strong>PR-AUC</strong> (Precision-Recall curve).
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc21">
+        <div class="q-header" onclick="toggle(21)">
+          <span class="q-num" style="background:#16a34a">Q21</span>
+          <div style="flex:1">
+            <div class="q-text">What is Cross-Validation? Explain k-Fold CV.</div>
+            <div class="q-tags"><span class="tag">Validation</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,21)">✓ Done</button>
+          <span class="q-toggle" id="tog21">▼</span>
+        </div>
+        <div class="q-answer" id="ans21">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Cross-validation reliably estimates model performance by testing on different data splits.<br><br>
+            <strong>k-Fold CV:</strong>
+            <ol style="padding-left:18px">
+              <li>Split data into k equal folds (e.g., k=5 or k=10)</li>
+              <li>Train on k-1 folds, test on the held-out fold</li>
+              <li>Repeat k times — each fold is test set once</li>
+              <li>Average the k scores</li>
+            </ol>
+            <strong>Advantage:</strong> Every data point used for both training and testing. More reliable than single train/test split.<br>
+            <strong>Stratified k-Fold:</strong> Preserves class balance in each fold — important for imbalanced datasets.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc22">
+        <div class="q-header" onclick="toggle(22)">
+          <span class="q-num" style="background:#16a34a">Q22</span>
+          <div style="flex:1">
+            <div class="q-text">How do you handle imbalanced datasets?</div>
+            <div class="q-tags"><span class="tag">Imbalanced Data</span><span class="diff diff-hard">Hard</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,22)">✓ Done</button>
+          <span class="q-toggle" id="tog22">▼</span>
+        </div>
+        <div class="q-answer" id="ans22">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Imbalanced data (e.g., 98% non-fraud, 2% fraud) causes models to predict the majority class always.<br><br>
+            <strong>Techniques:</strong>
+            <ul>
+              <li><strong>Oversampling minority class:</strong> SMOTE (Synthetic Minority Oversampling Technique)</li>
+              <li><strong>Undersampling majority class:</strong> Random undersampling</li>
+              <li><strong>Class weights:</strong> Penalize misclassifying minority class more — <code>class_weight='balanced'</code></li>
+              <li><strong>Use right metrics:</strong> Avoid accuracy → use F1, PR-AUC, ROC-AUC</li>
+              <li><strong>Anomaly detection approach:</strong> Treat minority class as anomaly</li>
+            </ul>
+            <div class="pro-tip"><strong>💡 In pharma/healthcare:</strong> Rare disease detection, drug side-effects are typically imbalanced.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5: Feature Engineering -->
+    <div class="section" id="s5">
+      <div class="section-header" style="background:linear-gradient(135deg,#dc2626,#f87171)">
+        <div>
+          <h2>5. 🔧 Feature Engineering &amp; Data Preprocessing</h2>
+          <div class="section-meta">Scaling · Encoding · Missing Values · Dimensionality Reduction</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc23">
+        <div class="q-header" onclick="toggle(23)">
+          <span class="q-num" style="background:#dc2626">Q23</span>
+          <div style="flex:1">
+            <div class="q-text">What is the difference between Normalization and Standardization?</div>
+            <div class="q-tags"><span class="tag">Preprocessing</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,23)">✓ Done</button>
+          <span class="q-toggle" id="tog23">▼</span>
+        </div>
+        <div class="q-answer" id="ans23">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Normalization (Min-Max Scaling):</strong> Scales features to [0, 1].<br>
+            <code>x_new = (x - min) / (max - min)</code><br>
+            Use when: Distribution is unknown or not Gaussian. Sensitive to outliers.<br><br>
+            <strong>Standardization (Z-score):</strong> Scales features to mean=0, std=1.<br>
+            <code>x_new = (x - mean) / std</code><br>
+            Use when: Algorithm assumes Gaussian distribution (SVM, Logistic Regression, PCA). More robust to outliers.<br><br>
+            <strong>Which to use?</strong> Tree-based models (RF, XGBoost) don't need scaling. Neural networks and distance-based models do.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc24">
+        <div class="q-header" onclick="toggle(24)">
+          <span class="q-num" style="background:#dc2626">Q24</span>
+          <div style="flex:1">
+            <div class="q-text">How do you handle missing values in a dataset?</div>
+            <div class="q-tags"><span class="tag">Preprocessing</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,24)">✓ Done</button>
+          <span class="q-toggle" id="tog24">▼</span>
+        </div>
+        <div class="q-answer" id="ans24">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Deletion:</strong> Drop rows (if few) or columns (if >50% missing). Only if missing is random (MCAR).<br><br>
+            <strong>Mean/Median/Mode Imputation:</strong> Fill with column statistics. Mean for numerical (non-skewed), Median for skewed, Mode for categorical.<br><br>
+            <strong>Advanced Imputation:</strong> KNN Imputer (uses similar rows), MICE (Multiple Imputation by Chained Equations), use model predictions.<br><br>
+            <strong>Add "missingness" flag:</strong> Create binary column indicating where value was missing — can be predictive.<br><br>
+            <strong>Key principle:</strong> Understand WHY data is missing (MCAR, MAR, MNAR) before choosing strategy.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc25">
+        <div class="q-header" onclick="toggle(25)">
+          <span class="q-num" style="background:#dc2626">Q25</span>
+          <div style="flex:1">
+            <div class="q-text">What is PCA? When and why do you use it?</div>
+            <div class="q-tags"><span class="tag">Dimensionality Reduction</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,25)">✓ Done</button>
+          <span class="q-toggle" id="tog25">▼</span>
+        </div>
+        <div class="q-answer" id="ans25">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            PCA (Principal Component Analysis) reduces the number of features by finding directions (principal components) of maximum variance.<br><br>
+            <strong>How:</strong> Computes eigenvectors of the covariance matrix. PC1 captures most variance, PC2 second most, etc.<br><br>
+            <strong>When to use:</strong>
+            <ul>
+              <li>High-dimensional data (curse of dimensionality)</li>
+              <li>Feature redundancy / multicollinearity</li>
+              <li>Visualization (reduce to 2D/3D)</li>
+              <li>Speed up training</li>
+            </ul>
+            <strong>Drawback:</strong> Components are not interpretable (linear combinations of original features).<br>
+            <strong>Alternative:</strong> t-SNE / UMAP for visualization; feature selection for interpretability.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc26">
+        <div class="q-header" onclick="toggle(26)">
+          <span class="q-num" style="background:#dc2626">Q26</span>
+          <div style="flex:1">
+            <div class="q-text">How do you encode categorical variables?</div>
+            <div class="q-tags"><span class="tag">Encoding</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,26)">✓ Done</button>
+          <span class="q-toggle" id="tog26">▼</span>
+        </div>
+        <div class="q-answer" id="ans26">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Label Encoding:</strong> Assign integer to each category (e.g., Red=0, Blue=1). Problem: implies ordering. Use only for ordinal data.<br><br>
+            <strong>One-Hot Encoding:</strong> Create binary column for each category. Problem: high cardinality creates too many features.<br><br>
+            <strong>Target/Mean Encoding:</strong> Replace category with mean of target variable. Risk: data leakage — use with cross-validation.<br><br>
+            <strong>Frequency/Count Encoding:</strong> Replace with count of occurrences.<br><br>
+            <strong>Embedding (for DL):</strong> Learn dense vector representations for each category (like word embeddings).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6: Probability & Statistics -->
+    <div class="section" id="s6">
+      <div class="section-header" style="background:linear-gradient(135deg,#d97706,#f59e0b)">
+        <div>
+          <h2>6. 🎲 Probability &amp; Statistics</h2>
+          <div class="section-meta">Bayes · Distributions · Hypothesis Testing · A/B Testing</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc27">
+        <div class="q-header" onclick="toggle(27)">
+          <span class="q-num" style="background:#d97706">Q27</span>
+          <div style="flex:1">
+            <div class="q-text">Explain Bayes' Theorem. Give a practical example.</div>
+            <div class="q-tags"><span class="tag">Probability</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,27)">✓ Done</button>
+          <span class="q-toggle" id="tog27">▼</span>
+        </div>
+        <div class="q-answer" id="ans27">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <code>P(A|B) = P(B|A) × P(A) / P(B)</code><br><br>
+            <strong>Terms:</strong> P(A|B) = Posterior, P(A) = Prior, P(B|A) = Likelihood<br><br>
+            <strong>Medical example:</strong> A disease affects 1% of population (prior). A test has 99% sensitivity (TPR) and 95% specificity. If someone tests positive, what's the probability they actually have the disease?<br>
+            → Due to the low base rate, even with a positive test, the actual probability can be surprisingly low (~16%). This is called the "false positive paradox."<br><br>
+            <strong>ML application:</strong> Naive Bayes classifier uses Bayes' theorem assuming feature independence.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc28">
+        <div class="q-header" onclick="toggle(28)">
+          <span class="q-num" style="background:#d97706">Q28</span>
+          <div style="flex:1">
+            <div class="q-text">What is the Central Limit Theorem and why does it matter?</div>
+            <div class="q-tags"><span class="tag">Statistics</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,28)">✓ Done</button>
+          <span class="q-toggle" id="tog28">▼</span>
+        </div>
+        <div class="q-answer" id="ans28">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>CLT:</strong> The sampling distribution of the sample mean approaches a <em>Normal distribution</em> as sample size increases, regardless of the original population distribution (n ≥ 30 is usually sufficient).<br><br>
+            <strong>Why it matters:</strong>
+            <ul>
+              <li>Allows us to use statistical tests (t-test, z-test) on non-normal data</li>
+              <li>Foundation for confidence intervals</li>
+              <li>Basis for A/B testing in product experiments</li>
+              <li>Why mini-batch gradients in DL work — batch means approximate true gradient</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc29">
+        <div class="q-header" onclick="toggle(29)">
+          <span class="q-num" style="background:#d97706">Q29</span>
+          <div style="flex:1">
+            <div class="q-text">What is p-value, Type I and Type II errors in hypothesis testing?</div>
+            <div class="q-tags"><span class="tag">Statistics</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,29)">✓ Done</button>
+          <span class="q-toggle" id="tog29">▼</span>
+        </div>
+        <div class="q-answer" id="ans29">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>p-value:</strong> Probability of observing results at least as extreme as yours, assuming the null hypothesis is true. If p &lt; α (usually 0.05) → reject null hypothesis.<br><br>
+            <strong>Type I Error (False Positive, α):</strong> Reject null hypothesis when it's actually true. E.g., conclude a drug works when it doesn't.<br><br>
+            <strong>Type II Error (False Negative, β):</strong> Fail to reject null hypothesis when it's false. E.g., conclude a drug doesn't work when it actually does.<br><br>
+            <strong>Power = 1 - β:</strong> Probability of correctly detecting a true effect. Increased by larger sample size.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc30">
+        <div class="q-header" onclick="toggle(30)">
+          <span class="q-num" style="background:#d97706">Q30</span>
+          <div style="flex:1">
+            <div class="q-text">What is A/B Testing? How do you design and analyze one?</div>
+            <div class="q-tags"><span class="tag">A/B Testing</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,30)">✓ Done</button>
+          <span class="q-toggle" id="tog30">▼</span>
+        </div>
+        <div class="q-answer" id="ans30">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>A/B Testing</strong> is a controlled experiment comparing two variants (A=control, B=treatment) to determine which performs better.<br><br>
+            <strong>Steps:</strong>
+            <ol style="padding-left:18px">
+              <li>Define hypothesis and success metric</li>
+              <li>Calculate required sample size (using power analysis)</li>
+              <li>Randomly split users into A and B groups</li>
+              <li>Run experiment for statistically sufficient duration</li>
+              <li>Apply statistical test (t-test, chi-square) to compare</li>
+              <li>If p &lt; 0.05, the difference is statistically significant</li>
+            </ol>
+            <strong>Common pitfalls:</strong> Stopping early (peeking), novelty effect, network effects, multiple testing.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S7: Python & ML Libraries -->
+    <div class="section" id="s7">
+      <div class="section-header" style="background:linear-gradient(135deg,#9333ea,#a855f7)">
+        <div>
+          <h2>7. 🐍 Python &amp; ML Libraries</h2>
+          <div class="section-meta">NumPy · Pandas · Scikit-learn · PyTorch · HuggingFace · LangChain</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc31">
+        <div class="q-header" onclick="toggle(31)">
+          <span class="q-num" style="background:#9333ea">Q31</span>
+          <div style="flex:1">
+            <div class="q-text">How would you build a classification model in Python using Scikit-learn?</div>
+            <div class="q-tags"><span class="tag">Python</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,31)">✓ Done</button>
+          <span class="q-toggle" id="tog31">▼</span>
+        </div>
+        <div class="q-answer" id="ans31">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <code>from sklearn.model_selection import train_test_split</code><br>
+            <code>from sklearn.ensemble import RandomForestClassifier</code><br>
+            <code>from sklearn.metrics import classification_report</code><br>
+            <code>from sklearn.preprocessing import StandardScaler</code><br><br>
+            <code>X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)</code><br>
+            <code>scaler = StandardScaler(); X_train = scaler.fit_transform(X_train)</code><br>
+            <code>model = RandomForestClassifier(n_estimators=100)</code><br>
+            <code>model.fit(X_train, y_train)</code><br>
+            <code>print(classification_report(y_test, model.predict(X_test)))</code><br><br>
+            Key concepts: <strong>fit only on train data</strong> (to avoid data leakage), use Pipeline to chain steps cleanly.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc32">
+        <div class="q-header" onclick="toggle(32)">
+          <span class="q-num" style="background:#9333ea">Q32</span>
+          <div style="flex:1">
+            <div class="q-text">What are Pandas and NumPy? What are their key differences?</div>
+            <div class="q-tags"><span class="tag">Python</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,32)">✓ Done</button>
+          <span class="q-toggle" id="tog32">▼</span>
+        </div>
+        <div class="q-answer" id="ans32">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>NumPy:</strong> Numerical computation library. Provides n-dimensional arrays (<code>ndarray</code>). Operations: vectorized math, matrix multiplication, broadcasting. All elements same type.<br><br>
+            <strong>Pandas:</strong> Data manipulation library. Provides DataFrame (table) and Series (column). Handles mixed types, missing values, groupby, merges. Built on NumPy.<br><br>
+            <strong>Key ops to know:</strong><br>
+            <code>df.groupby('drug').agg({'cost': 'mean'})</code><br>
+            <code>df.merge(df2, on='patient_id')</code><br>
+            <code>df[df['price'] &gt; 100]</code><br>
+            <code>np.dot(A, B)</code>, <code>np.array([1,2,3])</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc33">
+        <div class="q-header" onclick="toggle(33)">
+          <span class="q-num" style="background:#9333ea">Q33</span>
+          <div style="flex:1">
+            <div class="q-text">What is HuggingFace Transformers? How do you use a pre-trained model?</div>
+            <div class="q-tags"><span class="tag">LLMs</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,33)">✓ Done</button>
+          <span class="q-toggle" id="tog33">▼</span>
+        </div>
+        <div class="q-answer" id="ans33">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            HuggingFace is the go-to library for working with pre-trained NLP/vision/multimodal models.<br><br>
+            <code>from transformers import pipeline</code><br>
+            <code>classifier = pipeline("text-classification", model="bert-base-uncased")</code><br>
+            <code>result = classifier("This drug is very effective")</code><br><br>
+            <strong>Key classes:</strong> <code>AutoTokenizer</code>, <code>AutoModel</code>, <code>Trainer</code>, <code>TrainingArguments</code><br><br>
+            <strong>Common tasks:</strong> Sentiment analysis, NER, text generation, question answering, summarization.<br>
+            Hub has 500k+ models — search by task/language/size.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc34">
+        <div class="q-header" onclick="toggle(34)">
+          <span class="q-num" style="background:#9333ea">Q34</span>
+          <div style="flex:1">
+            <div class="q-text">What is LangChain? How does it simplify LLM application development?</div>
+            <div class="q-tags"><span class="tag">LLMs</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,34)">✓ Done</button>
+          <span class="q-toggle" id="tog34">▼</span>
+        </div>
+        <div class="q-answer" id="ans34">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            LangChain is a framework for building LLM-powered applications by chaining components together.<br><br>
+            <strong>Key components:</strong>
+            <ul>
+              <li><strong>LLMs/Chat Models:</strong> OpenAI, Anthropic, etc.</li>
+              <li><strong>Prompt Templates:</strong> Reusable, dynamic prompts</li>
+              <li><strong>Chains:</strong> Sequence of LLM calls</li>
+              <li><strong>Agents:</strong> LLM + tools to take actions (search, code execution)</li>
+              <li><strong>Vector Stores:</strong> For RAG — FAISS, Chroma, Pinecone</li>
+              <li><strong>Memory:</strong> Maintain conversation history</li>
+            </ul>
+            <strong>Example use case:</strong> Medical Q&amp;A bot that retrieves from drug database, answers with LLM, maintains patient session history.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S8: System Design for AI -->
+    <div class="section" id="s8">
+      <div class="section-header" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">
+        <div>
+          <h2>8. 🏗️ System Design for AI / MLOps</h2>
+          <div class="section-meta">ML Pipelines · Model Deployment · Monitoring · Data Versioning</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc35">
+        <div class="q-header" onclick="toggle(35)">
+          <span class="q-num" style="background:#0f766e">Q35</span>
+          <div style="flex:1">
+            <div class="q-text">How would you design an end-to-end ML pipeline for production?</div>
+            <div class="q-tags"><span class="tag">MLOps</span><span class="diff diff-hard">Hard</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,35)">✓ Done</button>
+          <span class="q-toggle" id="tog35">▼</span>
+        </div>
+        <div class="q-answer" id="ans35">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>End-to-End ML Pipeline:</strong><br><br>
+            <strong>1. Data Layer:</strong> Ingestion → Validation → Storage (Data Lake / Warehouse)<br>
+            <strong>2. Feature Store:</strong> Centralized, reusable, versioned features (offline + online)<br>
+            <strong>3. Training Pipeline:</strong> Feature engineering → Model training → Hyperparameter tuning → Model registry<br>
+            <strong>4. Deployment:</strong> REST API (FastAPI/Flask), Batch inference, Streaming (Kafka + model)<br>
+            <strong>5. Monitoring:</strong> Data drift, model drift, latency, prediction distribution<br>
+            <strong>6. Retraining triggers:</strong> Scheduled, drift-based, performance-based<br><br>
+            <strong>Tools:</strong> MLflow (tracking/registry), Kubeflow/Airflow (orchestration), Seldon/BentoML (serving), Great Expectations (data validation)
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc36">
+        <div class="q-header" onclick="toggle(36)">
+          <span class="q-num" style="background:#0f766e">Q36</span>
+          <div style="flex:1">
+            <div class="q-text">What is Model Drift? How do you detect and handle it?</div>
+            <div class="q-tags"><span class="tag">MLOps</span><span class="diff diff-hard">Hard</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,36)">✓ Done</button>
+          <span class="q-toggle" id="tog36">▼</span>
+        </div>
+        <div class="q-answer" id="ans36">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Data Drift:</strong> Input feature distribution changes over time. E.g., patient demographics shift, new drug types added.<br>
+            <strong>Concept Drift:</strong> The relationship between features and target changes. E.g., a drug's effectiveness changes with new variants.<br><br>
+            <strong>Detection:</strong>
+            <ul>
+              <li>Statistical tests: KS test, PSI (Population Stability Index)</li>
+              <li>Monitor prediction distribution over time</li>
+              <li>Track real vs predicted outcomes (when labels available)</li>
+            </ul>
+            <strong>Handling:</strong> Retrain with recent data, update feature engineering, use online learning, maintain shadow models.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc37">
+        <div class="q-header" onclick="toggle(37)">
+          <span class="q-num" style="background:#0f766e">Q37</span>
+          <div style="flex:1">
+            <div class="q-text">What is the difference between batch inference and real-time inference?</div>
+            <div class="q-tags"><span class="tag">Deployment</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,37)">✓ Done</button>
+          <span class="q-toggle" id="tog37">▼</span>
+        </div>
+        <div class="q-answer" id="ans37">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Batch Inference:</strong> Run predictions on large datasets at scheduled intervals. Results stored in DB.<br>
+            Use when: Latency not critical. E.g., nightly drug risk scoring for all patients.<br>
+            Tools: Spark, Airflow + model.<br><br>
+            <strong>Real-time (Online) Inference:</strong> Predictions requested on-demand via API, low latency required.<br>
+            Use when: User-facing features. E.g., instant drug price lookup, real-time drug interaction alert.<br>
+            Tools: FastAPI + model + Redis cache, AWS SageMaker endpoints.<br><br>
+            <strong>Streaming:</strong> Continuous inference on data streams (Kafka + model). E.g., real-time pharmacy inventory anomaly detection.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc38">
+        <div class="q-header" onclick="toggle(38)">
+          <span class="q-num" style="background:#0f766e">Q38</span>
+          <div style="flex:1">
+            <div class="q-text">What is Vector Database? Why are they important for AI apps?</div>
+            <div class="q-tags"><span class="tag">Vector DB</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,38)">✓ Done</button>
+          <span class="q-toggle" id="tog38">▼</span>
+        </div>
+        <div class="q-answer" id="ans38">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Vector databases store and index <em>high-dimensional embeddings</em> for similarity search (Approximate Nearest Neighbor search).<br><br>
+            <strong>Why critical for AI:</strong> LLMs work with embeddings. For RAG, semantic search, recommendation — you need to find "most similar" vectors fast.<br><br>
+            <strong>Popular options:</strong>
+            <ul>
+              <li><strong>Pinecone:</strong> Managed cloud service, easy to start</li>
+              <li><strong>Weaviate:</strong> Open-source, hybrid search</li>
+              <li><strong>Chroma:</strong> Lightweight, great for local/dev</li>
+              <li><strong>FAISS:</strong> Meta's library, in-memory, very fast</li>
+              <li><strong>pgvector:</strong> Extension for PostgreSQL</li>
+            </ul>
+            <strong>Use case at Blink:</strong> Semantic drug search ("find medications similar to metformin for Type 2 diabetes").
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S9: AI in Healthcare -->
+    <div class="section" id="s9">
+      <div class="section-header" style="background:linear-gradient(135deg,#be185d,#ec4899)">
+        <div>
+          <h2>9. 🏥 AI in Healthcare (Blink Health Context)</h2>
+          <div class="section-meta">Drug AI · EHR · Privacy · Explainability · Ethics</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc39">
+        <div class="q-header" onclick="toggle(39)">
+          <span class="q-num" style="background:#be185d">Q39</span>
+          <div style="flex:1">
+            <div class="q-text">How can AI help in pharmaceutical/prescription management? (Blink Health use cases)</div>
+            <div class="q-tags"><span class="tag">Healthcare AI</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,39)">✓ Done</button>
+          <span class="q-toggle" id="tog39">▼</span>
+        </div>
+        <div class="q-answer" id="ans39">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Key AI applications at health tech companies like Blink:</strong>
+            <ul>
+              <li><strong>Drug price optimization:</strong> ML models predict optimal prices across pharmacy networks</li>
+              <li><strong>Prescription adherence prediction:</strong> Identify patients likely to skip refills</li>
+              <li><strong>Drug interaction detection:</strong> NLP on clinical notes to flag dangerous combinations</li>
+              <li><strong>Insurance formulary navigation:</strong> AI recommends covered alternatives</li>
+              <li><strong>Fraud detection:</strong> Anomaly detection on prescription patterns</li>
+              <li><strong>Search &amp; recommendation:</strong> Semantic search for drug queries ("cheap blood pressure meds")</li>
+              <li><strong>Document extraction:</strong> OCR + NLP to extract structured info from prescription images</li>
+            </ul>
+            <div class="pro-tip"><strong>💡 Tip:</strong> Research Blink's products — BlinkRx and Quick Save — before the interview and tie your answers to these.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc40">
+        <div class="q-header" onclick="toggle(40)">
+          <span class="q-num" style="background:#be185d">Q40</span>
+          <div style="flex:1">
+            <div class="q-text">What is HIPAA and how does it impact AI model development in healthcare?</div>
+            <div class="q-tags"><span class="tag">Privacy</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,40)">✓ Done</button>
+          <span class="q-toggle" id="tog40">▼</span>
+        </div>
+        <div class="q-answer" id="ans40">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>HIPAA (Health Insurance Portability and Accountability Act):</strong> US law protecting patient health information (PHI — Protected Health Information).<br><br>
+            <strong>Impact on AI development:</strong>
+            <ul>
+              <li>Cannot use real PHI for training without patient consent or de-identification</li>
+              <li>Models must be deployed on HIPAA-compliant infrastructure (AWS GovCloud, Azure Healthcare)</li>
+              <li>Data de-identification: remove 18 HIPAA identifiers before using data</li>
+              <li>Audit logs for all data access</li>
+              <li>Federated Learning: train on local data without sharing raw data</li>
+              <li>Differential Privacy: add noise to protect individual records</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc41">
+        <div class="q-header" onclick="toggle(41)">
+          <span class="q-num" style="background:#be185d">Q41</span>
+          <div style="flex:1">
+            <div class="q-text">What is Explainable AI (XAI)? Why is it critical in healthcare?</div>
+            <div class="q-tags"><span class="tag">Ethics / XAI</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,41)">✓ Done</button>
+          <span class="q-toggle" id="tog41">▼</span>
+        </div>
+        <div class="q-answer" id="ans41">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>XAI:</strong> Techniques that help humans understand <em>why</em> a model made a prediction.<br><br>
+            <strong>Why critical in healthcare:</strong> Clinicians and patients need to trust AI decisions. Regulators require explainability for medical AI. "Black box" models are unacceptable for high-stakes decisions.<br><br>
+            <strong>Key XAI techniques:</strong>
+            <ul>
+              <li><strong>SHAP (SHapley Additive exPlanations):</strong> Shows contribution of each feature to a prediction</li>
+              <li><strong>LIME:</strong> Locally approximates complex model with interpretable one</li>
+              <li><strong>Attention visualization:</strong> For transformers — which tokens did the model focus on?</li>
+              <li><strong>Feature importance:</strong> Built into tree models</li>
+            </ul>
+            <strong>Example:</strong> "Drug X was predicted high-risk because patient has kidney disease (0.4 contribution) and is over 70 (0.3 contribution)."
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc42">
+        <div class="q-header" onclick="toggle(42)">
+          <span class="q-num" style="background:#be185d">Q42</span>
+          <div style="flex:1">
+            <div class="q-text">What are AI Hallucinations? How do you mitigate them in healthcare AI?</div>
+            <div class="q-tags"><span class="tag">LLM Safety</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,42)">✓ Done</button>
+          <span class="q-toggle" id="tog42">▼</span>
+        </div>
+        <div class="q-answer" id="ans42">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Hallucinations:</strong> LLMs confidently generating factually incorrect information not grounded in reality or provided context.<br><br>
+            <strong>Why dangerous in healthcare:</strong> Wrong drug dosage, incorrect drug interactions, wrong diagnoses can harm patients.<br><br>
+            <strong>Mitigation strategies:</strong>
+            <ul>
+              <li><strong>RAG:</strong> Ground answers in verified medical databases (FDA, WHO, PubMed)</li>
+              <li><strong>Structured output validation:</strong> Parse and validate all LLM outputs</li>
+              <li><strong>Human-in-the-loop:</strong> Clinical review for high-stakes predictions</li>
+              <li><strong>Temperature = 0:</strong> More deterministic outputs</li>
+              <li><strong>Fine-tuning on domain data:</strong> Teach the model healthcare-specific knowledge</li>
+              <li><strong>Confidence scores:</strong> Flag low-confidence responses for review</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc43">
+        <div class="q-header" onclick="toggle(43)">
+          <span class="q-num" style="background:#be185d">Q43</span>
+          <div style="flex:1">
+            <div class="q-text">What is Federated Learning? Why is it useful in healthcare?</div>
+            <div class="q-tags"><span class="tag">Privacy AI</span><span class="diff diff-hard">Hard</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,43)">✓ Done</button>
+          <span class="q-toggle" id="tog43">▼</span>
+        </div>
+        <div class="q-answer" id="ans43">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Federated Learning:</strong> Train a model across multiple decentralized devices/servers without sharing raw data. Only model gradients/updates are shared, not the data itself.<br><br>
+            <strong>How it works:</strong>
+            <ol style="padding-left:18px">
+              <li>Central server sends model to all hospitals</li>
+              <li>Each hospital trains locally on its patient data</li>
+              <li>Gradient updates sent to central server</li>
+              <li>Server aggregates (FedAvg) and updates global model</li>
+              <li>Repeat</li>
+            </ol>
+            <strong>Why great for healthcare:</strong> Patient data never leaves the hospital. HIPAA compliant. Hospitals can collaborate to build better models without exposing sensitive records.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S10: Behavioral -->
+    <div class="section" id="s10">
+      <div class="section-header" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)">
+        <div>
+          <h2>10. 🎯 Behavioural &amp; Scenario-Based Questions</h2>
+          <div class="section-meta">Problem Solving · Past Experience · Critical Thinking</div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc44">
+        <div class="q-header" onclick="toggle(44)">
+          <span class="q-num" style="background:#1d4ed8">Q44</span>
+          <div style="flex:1">
+            <div class="q-text">Tell me about a time you built or improved an AI/ML model. What was the impact?</div>
+            <div class="q-tags"><span class="tag">Behavioural</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,44)">✓ Done</button>
+          <span class="q-toggle" id="tog44">▼</span>
+        </div>
+        <div class="q-answer" id="ans44">
+          <div class="answer-label">✅ Framework to Use: STAR</div>
+          <div class="answer-text">
+            Use the <strong>STAR framework</strong>: Situation → Task → Action → Result<br><br>
+            <strong>Structure your answer:</strong>
+            <ul>
+              <li><strong>Situation:</strong> Business problem / context (e.g., high customer churn, slow prescription processing)</li>
+              <li><strong>Task:</strong> Your specific responsibility</li>
+              <li><strong>Action:</strong> Technical choices — what model, why, how you iterated</li>
+              <li><strong>Result:</strong> Quantifiable impact (accuracy ↑ by X%, processing time ↓, revenue impact)</li>
+            </ul>
+            <div class="pro-tip"><strong>💡 Tip:</strong> Always quantify results. "Improved F1 from 0.72 to 0.89" is far stronger than "improved the model."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc45">
+        <div class="q-header" onclick="toggle(45)">
+          <span class="q-num" style="background:#1d4ed8">Q45</span>
+          <div style="flex:1">
+            <div class="q-text">How do you stay updated with the latest AI/ML research and tools?</div>
+            <div class="q-tags"><span class="tag">Behavioural</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,45)">✓ Done</button>
+          <span class="q-toggle" id="tog45">▼</span>
+        </div>
+        <div class="q-answer" id="ans45">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Mention specific, credible sources:<br>
+            <ul>
+              <li><strong>Papers:</strong> arXiv (cs.AI, cs.LG), Papers With Code</li>
+              <li><strong>Communities:</strong> Hugging Face Discord, Reddit r/MachineLearning</li>
+              <li><strong>Newsletters:</strong> The Batch (Andrew Ng), ML News, TLDR AI</li>
+              <li><strong>Courses:</strong> fast.ai, DeepLearning.AI, Stanford CS224N</li>
+              <li><strong>Conferences:</strong> NeurIPS, ICML, ICLR, ACL (NLP)</li>
+              <li><strong>Hands-on:</strong> Kaggle competitions, personal projects, GitHub</li>
+            </ul>
+            <div class="pro-tip"><strong>💡 Mention something recent</strong> — e.g., GPT-4o, Claude 3, Llama 3, Phi-3, or a paper you found interesting.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc46">
+        <div class="q-header" onclick="toggle(46)">
+          <span class="q-num" style="background:#1d4ed8">Q46</span>
+          <div style="flex:1">
+            <div class="q-text">SCENARIO: Your drug price prediction model has 78% accuracy but stakeholders want 90%. What do you do?</div>
+            <div class="q-tags"><span class="tag">Scenario</span><span class="diff diff-hard">Hard</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,46)">✓ Done</button>
+          <span class="q-toggle" id="tog46">▼</span>
+        </div>
+        <div class="q-answer" id="ans46">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Step 1 — Understand the gap:</strong> Analyze where the model fails. Check confusion matrix, error analysis on segments (drug type, region, etc.)<br><br>
+            <strong>Step 2 — Data:</strong> Get more labeled data? Better features (competitor prices, insurance data, patient demographics)?<br><br>
+            <strong>Step 3 — Model improvements:</strong> Try XGBoost → LightGBM → Neural Network. Hyperparameter tuning. Ensemble methods.<br><br>
+            <strong>Step 4 — Feature engineering:</strong> Create domain-specific features (drug age, patent status, generic availability)<br><br>
+            <strong>Step 5 — Manage expectations:</strong> Discuss if 90% is realistic for this problem. Maybe the right metric isn't accuracy — maybe RMSE or business impact matters more.<br>
+            <div class="pro-tip"><strong>💡 Key message:</strong> Show structured thinking. Don't just say "try a better model" — show you'd diagnose first.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc47">
+        <div class="q-header" onclick="toggle(47)">
+          <span class="q-num" style="background:#1d4ed8">Q47</span>
+          <div style="flex:1">
+            <div class="q-text">How would you explain a complex ML model's output to a non-technical stakeholder?</div>
+            <div class="q-tags"><span class="tag">Communication</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,47)">✓ Done</button>
+          <span class="q-toggle" id="tog47">▼</span>
+        </div>
+        <div class="q-answer" id="ans47">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <ul>
+              <li>Start with <strong>business outcome</strong>, not technical details: "The model helps us identify which patients won't refill their prescription in the next 30 days"</li>
+              <li>Use <strong>analogies</strong>: "Think of it like a credit score — it looks at multiple factors and gives a risk score"</li>
+              <li>Show <strong>visualizations</strong>: SHAP waterfall charts show "why this patient got flagged"</li>
+              <li>Discuss <strong>confidence</strong>: "When the model is 80%+ confident, it's right 90% of the time"</li>
+              <li>Focus on <strong>impact</strong>: "By acting on these predictions, we can reduce churn by X%"</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc48">
+        <div class="q-header" onclick="toggle(48)">
+          <span class="q-num" style="background:#1d4ed8">Q48</span>
+          <div style="flex:1">
+            <div class="q-text">What are Generative AI and Agentic AI? Where is AI heading?</div>
+            <div class="q-tags"><span class="tag">GenAI / Future</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,48)">✓ Done</button>
+          <span class="q-toggle" id="tog48">▼</span>
+        </div>
+        <div class="q-answer" id="ans48">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Generative AI:</strong> AI that creates new content — text (GPT-4), images (DALL-E, Stable Diffusion), code (GitHub Copilot), audio (ElevenLabs), video (Sora). Trained on massive data to learn distributions and generate new samples.<br><br>
+            <strong>Agentic AI:</strong> AI systems that autonomously take multi-step actions using tools (search, code execution, APIs) to achieve goals. Examples: AutoGPT, Claude Computer Use, OpenAI Operator.<br><br>
+            <strong>Future trends:</strong>
+            <ul>
+              <li>Multimodal models (text + image + audio + video)</li>
+              <li>AI Agents handling complex workflows autonomously</li>
+              <li>Smaller, more efficient models (Phi-3, Gemma)</li>
+              <li>AI co-pilots in every vertical including pharma</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- BONUS Questions -->
+      <div class="q-card" id="qc49">
+        <div class="q-header" onclick="toggle(49)">
+          <span class="q-num" style="background:#1d4ed8">Q49</span>
+          <div style="flex:1">
+            <div class="q-text">What is the difference between Classification and Regression? Give examples.</div>
+            <div class="q-tags"><span class="tag">ML Basics</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,49)">✓ Done</button>
+          <span class="q-toggle" id="tog49">▼</span>
+        </div>
+        <div class="q-answer" id="ans49">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Classification:</strong> Predicts a <em>discrete category/label</em>.<br>
+            Examples: Spam/Not-Spam, Disease/No Disease, Drug tier (Tier 1/2/3), Fraud/Not-Fraud.<br>
+            Metrics: Accuracy, Precision, Recall, F1, ROC-AUC<br><br>
+            <strong>Regression:</strong> Predicts a <em>continuous numerical value</em>.<br>
+            Examples: Drug price prediction, patient age at disease onset, hospital readmission days.<br>
+            Metrics: MAE, RMSE, R², MAPE<br><br>
+            <strong>Key distinction:</strong> Output type — categorical vs numerical.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc50">
+        <div class="q-header" onclick="toggle(50)">
+          <span class="q-num" style="background:#1d4ed8">Q50</span>
+          <div style="flex:1">
+            <div class="q-text">What is Random Forest? How is it better than a single Decision Tree?</div>
+            <div class="q-tags"><span class="tag">Ensemble</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,50)">✓ Done</button>
+          <span class="q-toggle" id="tog50">▼</span>
+        </div>
+        <div class="q-answer" id="ans50">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Random Forest</strong> = ensemble of many Decision Trees trained on random subsets of data (bagging) and random subsets of features.<br><br>
+            <strong>Why better:</strong>
+            <ul>
+              <li>Reduces variance → less overfitting</li>
+              <li>More robust to noisy data and outliers</li>
+              <li>Built-in feature importance</li>
+              <li>Parallel training — scalable</li>
+            </ul>
+            <strong>Key parameters:</strong> n_estimators, max_depth, max_features, min_samples_split<br><br>
+            <strong>vs XGBoost:</strong> Random Forest uses bagging (parallel trees), XGBoost uses boosting (sequential trees, correcting errors). XGBoost usually wins on tabular data.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc51">
+        <div class="q-header" onclick="toggle(51)">
+          <span class="q-num" style="background:#1d4ed8">Q51</span>
+          <div style="flex:1">
+            <div class="q-text">What is the difference between Clustering and Classification?</div>
+            <div class="q-tags"><span class="tag">ML Basics</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,51)">✓ Done</button>
+          <span class="q-toggle" id="tog51">▼</span>
+        </div>
+        <div class="q-answer" id="ans51">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Classification (Supervised):</strong> Assign a data point to a <em>predefined label</em> using labeled training data. E.g., classify a patient as high-risk or low-risk.<br><br>
+            <strong>Clustering (Unsupervised):</strong> Group data points by <em>similarity</em> without predefined labels. Discover natural groupings. E.g., discover patient segments with similar drug usage patterns.<br><br>
+            <strong>Key clustering algorithms:</strong>
+            <ul>
+              <li><strong>K-Means:</strong> Assigns to K centroids — fast, assumes spherical clusters</li>
+              <li><strong>DBSCAN:</strong> Density-based — finds arbitrary shapes, handles noise</li>
+              <li><strong>Hierarchical:</strong> Builds dendrogram — doesn't need K pre-specified</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc52">
+        <div class="q-header" onclick="toggle(52)">
+          <span class="q-num" style="background:#1d4ed8">Q52</span>
+          <div style="flex:1">
+            <div class="q-text">What is Tokenization in NLP? What are different tokenization strategies?</div>
+            <div class="q-tags"><span class="tag">NLP</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,52)">✓ Done</button>
+          <span class="q-toggle" id="tog52">▼</span>
+        </div>
+        <div class="q-answer" id="ans52">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Tokenization splits text into units (tokens) that the model processes.<br><br>
+            <strong>Word tokenization:</strong> Split on spaces/punctuation. Simple but can't handle new words.<br><br>
+            <strong>Character tokenization:</strong> Split into individual characters. Handles any input but very long sequences.<br><br>
+            <strong>Subword tokenization (BPE, WordPiece, SentencePiece):</strong> Most common in modern LLMs. Splits rare words into subword units while keeping common words intact.<br>
+            Example: "unhappiness" → "un", "happiness" or "un", "happi", "##ness"<br><br>
+            Vocabulary sizes typically 30k–100k tokens. GPT-4 uses cl100k_base tokenizer (100k vocab).
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc53">
+        <div class="q-header" onclick="toggle(53)">
+          <span class="q-num" style="background:#1d4ed8">Q53</span>
+          <div style="flex:1">
+            <div class="q-text">What is the difference between Precision@K and Recall@K in recommendation systems?</div>
+            <div class="q-tags"><span class="tag">Recommendation</span><span class="diff diff-hard">Hard</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,53)">✓ Done</button>
+          <span class="q-toggle" id="tog53">▼</span>
+        </div>
+        <div class="q-answer" id="ans53">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            In recommendation systems, we recommend top-K items.<br><br>
+            <strong>Precision@K:</strong> Of the top K items recommended, what fraction are relevant?<br>
+            <code>P@K = (# relevant in top K) / K</code><br>
+            Optimizes: Are my recommendations good?<br><br>
+            <strong>Recall@K:</strong> Of all relevant items, what fraction appear in the top K?<br>
+            <code>R@K = (# relevant in top K) / (total relevant)</code><br>
+            Optimizes: Am I finding all relevant items?<br><br>
+            <strong>NDCG@K:</strong> Also accounts for the <em>position/rank</em> of relevant items — items at top positions are weighted more.<br><br>
+            <strong>Blink use case:</strong> Drug alternative recommendations — you want relevant (covered, affordable) drugs in the top 5.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc54">
+        <div class="q-header" onclick="toggle(54)">
+          <span class="q-num" style="background:#1d4ed8">Q54</span>
+          <div style="flex:1">
+            <div class="q-text">What is the "Vanishing Gradient" problem and how is it solved?</div>
+            <div class="q-tags"><span class="tag">Deep Learning</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,54)">✓ Done</button>
+          <span class="q-toggle" id="tog54">▼</span>
+        </div>
+        <div class="q-answer" id="ans54">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            In deep networks, gradients are multiplied through many layers during backprop. If activation derivatives &lt; 1 (e.g., Sigmoid), gradients shrink exponentially → early layers learn very slowly or not at all.<br><br>
+            <strong>Solutions:</strong>
+            <ul>
+              <li><strong>ReLU activation:</strong> Gradient = 1 for positive values, doesn't vanish</li>
+              <li><strong>Residual connections (ResNet):</strong> Skip connections allow gradients to flow directly</li>
+              <li><strong>LSTM/GRU:</strong> Gating mechanisms for RNNs</li>
+              <li><strong>Batch Normalization:</strong> Normalizes activations, prevents gradient extremes</li>
+              <li><strong>Careful weight initialization:</strong> Xavier / He initialization</li>
+              <li><strong>Gradient clipping:</strong> Cap gradient magnitude during training</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc55">
+        <div class="q-header" onclick="toggle(55)">
+          <span class="q-num" style="background:#1d4ed8">Q55</span>
+          <div style="flex:1">
+            <div class="q-text">TRICKY: Can a model have high accuracy but still be a bad model? Explain.</div>
+            <div class="q-tags"><span class="tag">Critical Thinking</span><span class="diff diff-hard">Hard</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,55)">✓ Done</button>
+          <span class="q-toggle" id="tog55">▼</span>
+        </div>
+        <div class="q-answer" id="ans55">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Yes!</strong> This is the "accuracy paradox."<br><br>
+            <strong>Example:</strong> Dataset with 99% negative class (healthy patients), 1% positive (sick). A model that always predicts "healthy" achieves 99% accuracy but is completely useless — it never detects sick patients.<br><br>
+            <strong>Why accuracy fails here:</strong> It ignores the cost of false negatives (missing sick patients).<br><br>
+            <strong>Better metrics for this case:</strong> Recall, F1-Score, ROC-AUC, PR-AUC, Precision.<br><br>
+            <div class="pro-tip"><strong>💡 Key lesson:</strong> Always choose metrics that align with the <em>business problem and cost of errors</em>, not just what looks good statistically.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc56">
+        <div class="q-header" onclick="toggle(56)">
+          <span class="q-num" style="background:#1d4ed8">Q56</span>
+          <div style="flex:1">
+            <div class="q-text">What is data leakage? How do you prevent it?</div>
+            <div class="q-tags"><span class="tag">ML Pitfalls</span><span class="diff diff-hard">Hard</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,56)">✓ Done</button>
+          <span class="q-toggle" id="tog56">▼</span>
+        </div>
+        <div class="q-answer" id="ans56">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Data leakage:</strong> When information from outside the training data is used to train the model, making it appear to perform better than it will in production.<br><br>
+            <strong>Common sources:</strong>
+            <ul>
+              <li>Scaling/normalizing using the full dataset before splitting (should fit on train only)</li>
+              <li>Target encoding without cross-validation</li>
+              <li>Using future data to predict past events (time-series)</li>
+              <li>Including a feature that is a direct proxy for the target</li>
+            </ul>
+            <strong>Prevention:</strong>
+            <ul>
+              <li>Always split data before any preprocessing</li>
+              <li>Fit preprocessors (scaler, encoder) on train, transform test</li>
+              <li>Use sklearn <code>Pipeline</code> to ensure correct order</li>
+              <li>For time-series: use TimeSeriesSplit, not random split</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc57">
+        <div class="q-header" onclick="toggle(57)">
+          <span class="q-num" style="background:#1d4ed8">Q57</span>
+          <div style="flex:1">
+            <div class="q-text">What are Embeddings? Why are they so powerful in AI?</div>
+            <div class="q-tags"><span class="tag">Embeddings</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,57)">✓ Done</button>
+          <span class="q-toggle" id="tog57">▼</span>
+        </div>
+        <div class="q-answer" id="ans57">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Embeddings</strong> are dense vector representations that capture <em>semantic meaning</em> in a continuous vector space. Similar concepts are close together.<br><br>
+            <strong>Why powerful:</strong>
+            <ul>
+              <li>Convert any data (text, image, user, drug) into a format ML models can process</li>
+              <li>Enable semantic similarity search (not just keyword matching)</li>
+              <li>Capture complex relationships: "King - Man + Woman ≈ Queen"</li>
+              <li>Foundation for RAG, recommendation systems, clustering</li>
+            </ul>
+            <strong>Modern embedding models:</strong> text-embedding-ada-002 (OpenAI), all-MiniLM-L6-v2, BGE, E5<br><br>
+            <strong>Blink use case:</strong> Embedding drug descriptions to find similar/alternative medications.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc58">
+        <div class="q-header" onclick="toggle(58)">
+          <span class="q-num" style="background:#1d4ed8">Q58</span>
+          <div style="flex:1">
+            <div class="q-text">What is Hyperparameter Tuning? What methods do you use?</div>
+            <div class="q-tags"><span class="tag">Optimization</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,58)">✓ Done</button>
+          <span class="q-toggle" id="tog58">▼</span>
+        </div>
+        <div class="q-answer" id="ans58">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            Hyperparameters are configurations set <em>before</em> training (learning rate, depth, regularization) — not learned during training.<br><br>
+            <strong>Tuning methods:</strong>
+            <ul>
+              <li><strong>Grid Search:</strong> Exhaustive search over all combinations. Slow for many params.</li>
+              <li><strong>Random Search:</strong> Random combinations. Often finds good results faster than Grid Search.</li>
+              <li><strong>Bayesian Optimization (Optuna, Hyperopt):</strong> Uses past results to intelligently pick next trial. Most efficient.</li>
+              <li><strong>Early Stopping:</strong> Stop training when validation loss stops improving</li>
+            </ul>
+            <strong>Key hyperparameters to know:</strong> learning_rate, n_estimators, max_depth, batch_size, dropout_rate, regularization strength.
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc59">
+        <div class="q-header" onclick="toggle(59)">
+          <span class="q-num" style="background:#1d4ed8">Q59</span>
+          <div style="flex:1">
+            <div class="q-text">What is Multimodal AI? Give examples of multimodal models.</div>
+            <div class="q-tags"><span class="tag">GenAI</span><span class="diff diff-medium">Medium</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,59)">✓ Done</button>
+          <span class="q-toggle" id="tog59">▼</span>
+        </div>
+        <div class="q-answer" id="ans59">
+          <div class="answer-label">✅ Model Answer</div>
+          <div class="answer-text">
+            <strong>Multimodal AI:</strong> Models that can process and generate multiple data types — text, images, audio, video — in a unified framework.<br><br>
+            <strong>Examples:</strong>
+            <ul>
+              <li><strong>GPT-4V / GPT-4o:</strong> Text + image understanding and generation</li>
+              <li><strong>Gemini Ultra:</strong> Text, image, audio, video</li>
+              <li><strong>CLIP:</strong> Joint embedding of text and images (OpenAI)</li>
+              <li><strong>DALL-E / Stable Diffusion:</strong> Text → Image generation</li>
+              <li><strong>Whisper:</strong> Audio → Text transcription</li>
+            </ul>
+            <strong>Healthcare use case:</strong> Analyzing a prescription photo → extracting drug name, dosage, instructions → looking up drug info → generating patient-friendly explanation (multimodal pipeline).
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card" id="qc60">
+        <div class="q-header" onclick="toggle(60)">
+          <span class="q-num" style="background:#1d4ed8">Q60</span>
+          <div style="flex:1">
+            <div class="q-text">Why do you want to work at Blink Health specifically? What excites you about AI in healthcare?</div>
+            <div class="q-tags"><span class="tag">Culture Fit</span><span class="diff diff-easy">Easy</span></div>
+          </div>
+          <button class="mark-btn" onclick="markDone(event,60)">✓ Done</button>
+          <span class="q-toggle" id="tog60">▼</span>
+        </div>
+        <div class="q-answer" id="ans60">
+          <div class="answer-label">✅ Framework</div>
+          <div class="answer-text">
+            Prepare a genuine, specific answer. Structure:<br><br>
+            <strong>1. Mission alignment:</strong> "Blink's mission to make prescriptions affordable aligns with my belief that healthcare access is a right, not a privilege."<br><br>
+            <strong>2. Specific product/impact:</strong> "BlinkRx removing the traditional pharmacy supply chain friction is a bold AI problem — optimizing across drug pricing, insurance, and patient outcomes simultaneously."<br><br>
+            <strong>3. Personal motivation:</strong> "I'm excited to apply NLP/ML where the output directly improves patient health outcomes, not just engagement metrics."<br><br>
+            <strong>4. Growth:</strong> "Blink sits at the intersection of AI, healthcare data, and scale — exactly where I want to grow my expertise."
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHEAT SHEET -->
+    <div class="section" id="cheatsheet">
+      <div class="section-header" style="background:linear-gradient(135deg,#374151,#6b7280)">
+        <h2>📋 Quick Cheat Sheet — Must-Know Formulas</h2>
+      </div>
+      <div class="cheat-grid">
+        <div class="cheat-card"><h4>Precision</h4><p><code>TP / (TP + FP)</code> — Quality of positive predictions</p></div>
+        <div class="cheat-card"><h4>Recall</h4><p><code>TP / (TP + FN)</code> — Coverage of actual positives</p></div>
+        <div class="cheat-card"><h4>F1 Score</h4><p><code>2 × P × R / (P + R)</code> — Harmonic mean of P & R</p></div>
+        <div class="cheat-card"><h4>Accuracy</h4><p><code>(TP+TN)/(TP+TN+FP+FN)</code> — Overall correctness</p></div>
+        <div class="cheat-card"><h4>L1 Regularization</h4><p>Loss + λΣ|w| — Drives weights to zero (feature selection)</p></div>
+        <div class="cheat-card"><h4>L2 Regularization</h4><p>Loss + λΣw² — Shrinks weights (keeps all features)</p></div>
+        <div class="cheat-card"><h4>Gradient Descent</h4><p><code>θ = θ − α∇L(θ)</code> — Weight update rule</p></div>
+        <div class="cheat-card"><h4>Bayes Theorem</h4><p><code>P(A|B) = P(B|A)P(A)/P(B)</code></p></div>
+        <div class="cheat-card"><h4>Attention</h4><p><code>softmax(QKᵀ/√dk) × V</code></p></div>
+        <div class="cheat-card"><h4>RMSE</h4><p><code>√(Σ(y-ŷ)²/n)</code> — Regression error (penalizes large errors)</p></div>
+        <div class="cheat-card"><h4>Bias-Variance</h4><p>Total Error = Bias² + Variance + Noise</p></div>
+        <div class="cheat-card"><h4>Dropout</h4><p>Randomly zero neurons at rate p during training; scale by 1/(1-p)</p></div>
+      </div>
+    </div>
+
+    <!-- INTERVIEW TIPS -->
+    <div class="section" id="tips">
+      <div class="section-header" style="background:linear-gradient(135deg,#065f46,#059669)">
+        <h2>🎯 Interview Tips — Clear The Round Tomorrow</h2>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card"><h4>📖 Think Out Loud</h4><p>Interviewers want to see your thought process. Narrate as you solve — even if you're unsure, structured thinking impresses.</p></div>
+        <div class="tip-card"><h4>🏥 Use Healthcare Examples</h4><p>Tie every answer to pharmacy/drug/patient context. Shows you understand Blink Health's domain.</p></div>
+        <div class="tip-card"><h4>📊 Always Define Metrics First</h4><p>Before solving any problem, ask "What metric matters here?" — Recall? Precision? Business cost?</p></div>
+        <div class="tip-card"><h4>🔢 Quantify Everything</h4><p>"Improved accuracy by 12%" beats "improved the model." Memorize a few numbers from your past projects.</p></div>
+        <div class="tip-card"><h4>🤔 Ask Clarifying Questions</h4><p>If the question is vague, ask first. "Is the data labeled?" "What's our latency requirement?" Shows senior thinking.</p></div>
+        <div class="tip-card"><h4>⚖️ Trade-off Thinking</h4><p>Never say "X is always better." Say "X works well when... but Y is better when..." Nuance = expertise.</p></div>
+        <div class="tip-card"><h4>🧪 STAR for Behavioral</h4><p>Situation → Task → Action → Result. Keep it focused, concise, quantified.</p></div>
+        <div class="tip-card"><h4>❓ Ask Good Questions</h4><p>Have 2-3 questions ready: team structure, AI roadmap, biggest technical challenge. It signals genuine interest.</p></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let answered = new Set();
+  const total = 60;
+
+  function toggle(n) {
+    const ans = document.getElementById('ans'+n);
+    const tog = document.getElementById('tog'+n);
+    const isOpen = ans.classList.contains('visible');
+    ans.classList.toggle('visible', !isOpen);
+    tog.classList.toggle('open', !isOpen);
+  }
+
+  function markDone(e, n) {
+    e.stopPropagation();
+    const card = document.getElementById('qc'+n);
+    if (answered.has(n)) {
+      answered.delete(n);
+      card.classList.remove('answered');
+      e.target.textContent = '✓ Done';
+    } else {
+      answered.add(n);
+      card.classList.add('answered');
+      e.target.textContent = '✅ Done';
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const pct = Math.round((answered.size / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = answered.size + ' / ' + total + ' answered';
+  }
+
+  function filterQuestions(query) {
+    const q = query.toLowerCase();
+    document.querySelectorAll('.q-card').forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(q) ? '' : 'none';
+    });
+  }
+
+  function setActive(el) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>
